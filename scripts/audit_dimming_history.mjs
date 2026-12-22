@@ -1,0 +1,14 @@
+// AAVSO historical binned photometry; source and restrictions in README and input metadata.
+// Great Dimming context: Dupree et al. 2022 ApJ 936 18; NASA Hubble 2022 surface mass ejection.
+// Coding-assisted descriptive sensitivity; no individual observer data or predictive event probability.
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict';
+function analyze(j){function median(x){if(!x.length)return null;const s=[...x].sort((a,b)=>a-b);return(s[(s.length-1)>>1]+s[s.length>>1])/2}const valid=(x,n)=>x.n>=n&&Number.isFinite(x.magnitude);const scenarios=[];for(const n of [5,10,20]){const recent=j.recent.filter(x=>valid(x,n));const m=new Map(recent.filter(x=>x.band==="Vis.").map(x=>[x.start_jd,x]));const pairs=recent.filter(x=>x.band==="V"&&m.has(x.start_jd)).map(x=>({year:x.year,visual:m.get(x.start_jd).magnitude,V:x.magnitude,diff:x.magnitude-m.get(x.start_jd).magnitude}));const pre=pairs.filter(x=>x.year<2019.7),event=pairs.filter(x=>x.year>=2019.7&&x.year<2020.5),post=pairs.filter(x=>x.year>=2020.5);const hist=j.overview.filter(x=>x.band==="Vis."&&valid(x,n)&&x.year>=1900),ev=hist.filter(x=>x.year>=2019.7&&x.year<2020.5),ref=hist.filter(x=>x.year<2019.7),peak=Math.max(...ev.map(x=>x.magnitude));scenarios.push({minimum_observations_per_bin:n,historical_bins:hist.length,pre_event_bins:ref.length,event_bins:ev.length,peak_90d_mag:peak,pre_event_bins_as_faint:ref.filter(x=>x.magnitude>=peak).length,pre_event_peak:Math.max(...ref.map(x=>x.magnitude)),matched_30d_pairs:pairs.length,pre:{n:pre.length,median_visual_minus_V:median(pre.map(x=>-x.diff))},event:{n:event.length,median_visual_minus_V:median(event.map(x=>-x.diff)),peak_visual:Math.max(...event.map(x=>x.visual)),peak_V:Math.max(...event.map(x=>x.V))},post:{n:post.length,median_visual_minus_V:median(post.map(x=>-x.diff))}})}if(median([3,1,2,4])!==2.5||j.metadata.aavso_observations!==51460||scenarios.some(s=>!Number.isFinite(s.peak_90d_mag)))throw Error("data check");return {scenarios,checks:["median regression","metadata observation count","finite event maxima"],limitations:"Descriptive binned AAVSO sample only. Visual estimates and Johnson V remain distinct. Uneven coverage, variable observers, selection and temporal autocorrelation prevent interpreting bin rank as a probability or forecasting collapse."}}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const actual=analyze(JSON.parse(fs.readFileSync(new URL('../data/samples/betelgeuse_historical_lightcurve.json',import.meta.url),'utf8')));
+  const {inputBlob,...expected}=JSON.parse(fs.readFileSync(new URL('../research/dimming-history-audit.json',import.meta.url),'utf8'));
+  assert.deepEqual(actual,expected);
+  console.log(JSON.stringify(actual,null,2));
+}
+export { analyze };
