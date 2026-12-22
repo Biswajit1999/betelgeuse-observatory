@@ -1,0 +1,83 @@
+{
+  "inputBlob": "cc4434ab2d75669240e745ec223ff5f76f25abff",
+  "scenarios": [
+    {
+      "minimum_observations_per_bin": 5,
+      "historical_bins": 390,
+      "pre_event_bins": 361,
+      "event_bins": 4,
+      "peak_90d_mag": 1.5,
+      "pre_event_bins_as_faint": 1,
+      "pre_event_peak": 1.5,
+      "matched_30d_pairs": 119,
+      "pre": {
+        "n": 48,
+        "median_visual_minus_V": -0.030000000000000027
+      },
+      "event": {
+        "n": 8,
+        "median_visual_minus_V": -0.0007500000000000839,
+        "peak_visual": 1.5,
+        "peak_V": 1.583
+      },
+      "post": {
+        "n": 63,
+        "median_visual_minus_V": -0.033500000000000085
+      }
+    },
+    {
+      "minimum_observations_per_bin": 10,
+      "historical_bins": 353,
+      "pre_event_bins": 324,
+      "event_bins": 4,
+      "peak_90d_mag": 1.5,
+      "pre_event_bins_as_faint": 1,
+      "pre_event_peak": 1.5,
+      "matched_30d_pairs": 79,
+      "pre": {
+        "n": 26,
+        "median_visual_minus_V": -0.026500000000000024
+      },
+      "event": {
+        "n": 7,
+        "median_visual_minus_V": 0.007499999999999951,
+        "peak_visual": 1.5,
+        "peak_V": 1.583
+      },
+      "post": {
+        "n": 46,
+        "median_visual_minus_V": -0.029249999999999998
+      }
+    },
+    {
+      "minimum_observations_per_bin": 20,
+      "historical_bins": 308,
+      "pre_event_bins": 279,
+      "event_bins": 4,
+      "peak_90d_mag": 1.5,
+      "pre_event_bins_as_faint": 0,
+      "pre_event_peak": 1.4,
+      "matched_30d_pairs": 38,
+      "pre": {
+        "n": 8,
+        "median_visual_minus_V": 0.021999999999999964
+      },
+      "event": {
+        "n": 5,
+        "median_visual_minus_V": -0.009000000000000119,
+        "peak_visual": 1.5,
+        "peak_V": 1.583
+      },
+      "post": {
+        "n": 25,
+        "median_visual_minus_V": -0.033999999999999975
+      }
+    }
+  ],
+  "checks": [
+    "median regression",
+    "metadata observation count",
+    "finite event maxima"
+  ],
+  "limitations": "Descriptive binned AAVSO sample only. Visual estimates and Johnson V remain distinct. Uneven coverage, variable observers, selection and temporal autocorrelation prevent interpreting bin rank as a probability or forecasting collapse."
+}
